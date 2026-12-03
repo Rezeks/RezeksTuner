@@ -1,0 +1,7 @@
+---
+title: Finish
+description: Перезапуск проводника, чтобы изменения интерфейса применились сразу
+actions:
+  - !writeStatus: {status: 'Завершение'}
+  - !taskKill: {name: 'explorer', ignoreErrors: true}
+  - !run: {exe: 'explorer.exe', runas: 'currentUser', wait: false}

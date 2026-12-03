@@ -1,0 +1,16 @@
+---
+title: Remove Microsoft Edge (experimental)
+description: Удаляет браузер Edge штатным установщиком. EdgeWebView2 не трогается, он нужен другим приложениям.
+actions:
+  - !writeStatus: {status: 'Удаление Microsoft Edge', option: 'remove-edge'}
+
+  - !powerShell:
+    command: '.\EDGE.ps1'
+    exeDir: true
+    wait: true
+    weight: 30
+    runas: currentUserElevated
+    option: 'remove-edge'
+
+  # Не давать Windows Update переустановить Edge
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\EdgeUpdate', value: 'DoNotUpdateToEdgeWithChromium', data: '1', type: REG_DWORD, option: 'remove-edge'}

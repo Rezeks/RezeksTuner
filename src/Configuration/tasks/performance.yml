@@ -1,0 +1,25 @@
+---
+title: Performance
+description: Отзывчивость системы, фоновые приложения, питание, гибернация
+actions:
+  - !writeStatus: {status: 'Настройка производительности'}
+
+  # Приоритет активного окна (0x26 = короткие переменные кванты с бустом переднего плана)
+  - !registryValue: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl', value: 'Win32PrioritySeparation', data: '38', type: REG_DWORD}
+  # Резерв CPU для фоновых задач мультимедиа: 20% -> 10%
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile', value: 'SystemResponsiveness', data: '10', type: REG_DWORD}
+  # Задержка раскрытия меню: 400 мс -> 100 мс
+  - !registryValue: {path: 'HKCU\Control Panel\Desktop', value: 'MenuShowDelay', data: '100', type: REG_SZ}
+  # Убрать искусственную задержку автозагрузки программ
+  - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Serialize', value: 'StartupDelayInMSec', data: '0', type: REG_DWORD}
+
+  # Фоновые UWP-приложения
+  - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications', value: 'GlobalUserDisabled', data: '1', type: REG_DWORD}
+  - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Search', value: 'BackgroundAppGlobalToggle', data: '0', type: REG_DWORD}
+
+  # Гибернация и быстрый запуск
+  - !run: {exe: 'powercfg.exe', args: '/hibernate off', option: 'disable-hibernation'}
+  - !registryValue: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Session Power', value: 'HiberbootEnabled', data: '0', type: REG_DWORD, option: 'disable-hibernation'}
+
+  # Схема питания «Высокая производительность»
+  - !run: {exe: 'powercfg.exe', args: '/setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c', runas: currentUserElevated, option: 'power-high'}

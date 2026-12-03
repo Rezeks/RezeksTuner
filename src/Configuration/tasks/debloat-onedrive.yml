@@ -1,0 +1,22 @@
+---
+title: Remove OneDrive
+description: Удаляет OneDrive и не даёт ему поставиться новым пользователям
+actions:
+  - !writeStatus: {status: 'Удаление OneDrive', option: 'remove-onedrive'}
+
+  - !taskKill: {name: 'OneDrive', ignoreErrors: true, option: 'remove-onedrive'}
+  - !cmd:
+    command: 'ONEDRIVE.cmd'
+    exeDir: true
+    wait: true
+    runas: currentUserElevated
+    option: 'remove-onedrive'
+
+  # Запрет синхронизации OneDrive политикой
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\OneDrive', value: 'DisableFileSyncNGSC', data: '1', type: REG_DWORD, option: 'remove-onedrive'}
+  # Автозапуск установщика у новых и существующих пользователей
+  - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run', value: 'OneDriveSetup', operation: delete, option: 'remove-onedrive'}
+  - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run', value: 'OneDrive', operation: delete, option: 'remove-onedrive'}
+  # Убрать OneDrive из панели навигации проводника
+  - !registryValue: {path: 'HKCR\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6}', value: 'System.IsPinnedToNameSpaceTree', data: '0', type: REG_DWORD, option: 'remove-onedrive'}
+  - !registryValue: {path: 'HKCR\WOW6432Node\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6}', value: 'System.IsPinnedToNameSpaceTree', data: '0', type: REG_DWORD, option: 'remove-onedrive'}

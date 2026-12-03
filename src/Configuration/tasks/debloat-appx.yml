@@ -1,0 +1,33 @@
+---
+title: Remove preinstalled apps
+description: Удаляет предустановленные UWP-приложения. Магазин, Калькулятор, Фото, Блокнот и Ваш телефон остаются.
+actions:
+  - !writeStatus: {status: 'Удаление предустановленных приложений'}
+
+  - !appx: {name: 'Microsoft.549981C3F5F10*', type: family}             # Cortana
+  - !appx: {name: 'Microsoft.BingNews*', type: family}
+  - !appx: {name: 'Microsoft.BingWeather*', type: family}
+  - !appx: {name: 'Microsoft.GetHelp*', type: family}
+  - !appx: {name: 'Microsoft.Getstarted*', type: family}                # Советы
+  - !appx: {name: 'Microsoft.Microsoft3DViewer*', type: family}
+  - !appx: {name: 'Microsoft.MicrosoftOfficeHub*', type: family}
+  - !appx: {name: 'Microsoft.MicrosoftSolitaireCollection*', type: family}
+  - !appx: {name: 'Microsoft.MixedReality.Portal*', type: family}
+  - !appx: {name: 'Microsoft.MSPaint*', type: family}                   # Paint 3D (обычный Paint остаётся)
+  - !appx: {name: 'Microsoft.Office.OneNote*', type: family}
+  - !appx: {name: 'Microsoft.People*', type: family}
+  - !appx: {name: 'Microsoft.Print3D*', type: family}
+  - !appx: {name: 'Microsoft.SkypeApp*', type: family}
+  - !appx: {name: 'Microsoft.Wallet*', type: family}
+  - !appx: {name: 'Microsoft.Messaging*', type: family}
+  - !appx: {name: 'Microsoft.OneConnect*', type: family}
+  - !appx: {name: 'Microsoft.WindowsFeedbackHub*', type: family}
+  - !appx: {name: 'Microsoft.WindowsMaps*', type: family}
+  - !appx: {name: 'Microsoft.ZuneVideo*', type: family}                 # Кино и ТВ
+  - !appx: {name: 'microsoft.windowscommunicationsapps*', type: family} # Почта и Календарь
+  - !appx: {name: 'Microsoft.Todos*', type: family}
+  - !appx: {name: 'Microsoft.PowerAutomateDesktop*', type: family}
+  - !appx: {name: 'Clipchamp.Clipchamp*', type: family}
+  - !appx: {name: 'SpotifyAB.SpotifyMusic*', type: family}
+  - !appx: {name: 'Disney.37853FC22B2CE*', type: family}
+  - !appx: {name: 'king.com.*', type: family}                           # Candy Crush и т.п.

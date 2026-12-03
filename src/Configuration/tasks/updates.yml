@@ -1,0 +1,23 @@
+---
+title: Windows Update
+description: Остаться на Windows 10 22H2, не перезагружаться без спроса, без P2P-раздачи обновлений
+actions:
+  - !writeStatus: {status: 'Настройка Windows Update'}
+
+  # Остаться на Windows 10 22H2 (не предлагать Windows 11)
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate', value: 'TargetReleaseVersion', data: '1', type: REG_DWORD}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate', value: 'ProductVersion', data: 'Windows 10', type: REG_SZ}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate', value: 'TargetReleaseVersionInfo', data: '22H2', type: REG_SZ}
+
+  # Не перезагружать автоматически, пока пользователь в системе
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU', value: 'NoAutoRebootWithLoggedOnUsers', data: '1', type: REG_DWORD}
+  # Оптимизация доставки: только с серверов Microsoft, без раздачи другим ПК
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization', value: 'DODownloadMode', data: '0', type: REG_DWORD}
+
+  # Только уведомлять о загрузке и установке (опция)
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU', value: 'NoAutoUpdate', data: '0', type: REG_DWORD, option: 'updates-notify'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU', value: 'AUOptions', data: '2', type: REG_DWORD, option: 'updates-notify'}
+
+  # Не ставить драйверы через Windows Update (опция)
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate', value: 'ExcludeWUDriversInQualityUpdate', data: '1', type: REG_DWORD, option: 'exclude-driver-updates'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\DriverSearching', value: 'SearchOrderConfig', data: '0', type: REG_DWORD, option: 'exclude-driver-updates'}

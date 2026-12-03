@@ -1,0 +1,72 @@
+---
+title: Software
+description: Устанавливает программы через winget и заменяет Ножницы на ShareX. Выполняется до удаления Edge, чтобы в системе оставался браузер.
+actions:
+  - !writeStatus: {status: 'Установка Google Chrome', option: 'install-chrome'}
+  - !powerShell:
+    command: |
+      .\SOFTWARE.ps1 -Ids 'Google.Chrome'
+    exeDir: true
+    wait: true
+    weight: 60
+    runas: currentUserElevated
+    option: 'install-chrome'
+
+  - !writeStatus: {status: 'Установка Steam и библиотек для игр', option: 'install-gaming'}
+  - !powerShell:
+    command: |
+      .\SOFTWARE.ps1 -Ids 'Microsoft.VCRedist.2015+.x64', 'Microsoft.VCRedist.2015+.x86', 'Microsoft.DirectX', 'Valve.Steam'
+    exeDir: true
+    wait: true
+    weight: 120
+    runas: currentUserElevated
+    option: 'install-gaming'
+
+  - !writeStatus: {status: 'Установка VS Code, Claude Code, Notepad++', option: 'install-dev'}
+  - !powerShell:
+    command: |
+      .\SOFTWARE.ps1 -Ids 'Microsoft.VisualStudioCode', 'Anthropic.ClaudeCode', 'Notepad++.Notepad++'
+    exeDir: true
+    wait: true
+    weight: 90
+    runas: currentUserElevated
+    option: 'install-dev'
+
+  - !writeStatus: {status: 'Установка ShareX, 7-Zip, VLC', option: 'install-media'}
+  - !powerShell:
+    command: |
+      .\SOFTWARE.ps1 -Ids 'ShareX.ShareX', '7zip.7zip', 'VideoLAN.VLC'
+    exeDir: true
+    wait: true
+    weight: 90
+    runas: currentUserElevated
+    option: 'install-media'
+
+  # Установщик Spotify отказывается работать с правами администратора,
+  # поэтому он запускается от обычного пользователя
+  - !writeStatus: {status: 'Установка Spotify', option: 'install-media'}
+  - !powerShell:
+    command: |
+      .\SOFTWARE.ps1 -Ids 'Spotify.Spotify'
+    exeDir: true
+    wait: true
+    weight: 40
+    runas: currentUser
+    option: 'install-media'
+
+  # --- Замена Ножниц на ShareX ---
+  - !writeStatus: {status: 'Замена Ножниц на ShareX', option: 'replace-snipping'}
+  # «Набросок на фрагменте экрана» (Snip & Sketch, Win+Shift+S)
+  - !appx: {name: 'Microsoft.ScreenSketch*', type: family, option: 'replace-snipping'}
+  # Классические Ножницы: официальная политика «Не разрешать запуск Ножниц».
+  # Системный файл не удаляется, чтобы не ломать проверку целостности Windows (sfc).
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\TabletPC', value: 'DisableSnippingTool', data: '1', type: REG_DWORD, option: 'replace-snipping'}
+  - !powerShell:
+    command: |
+      Remove-Item -Path ($env:ProgramData + '\Microsoft\Windows\Start Menu\Programs\Accessories\Snipping Tool.lnk') -Force -ErrorAction SilentlyContinue
+    wait: true
+    option: 'replace-snipping'
+  # Клавиша PrtScn не открывает системный снимок, её забирает ShareX
+  # (по умолчанию в ShareX: Ctrl+PrtScn = область, PrtScn = весь экран, Alt+PrtScn = окно,
+  #  Shift+PrtScn = запись экрана; автозапуск ShareX включает его установщик)
+  - !registryValue: {path: 'HKCU\Control Panel\Keyboard', value: 'PrintScreenKeyForSnippingEnabled', data: '0', type: REG_DWORD, option: 'replace-snipping'}

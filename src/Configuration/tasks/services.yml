@@ -1,0 +1,26 @@
+---
+title: Services
+description: Отключает службы телеметрии и неиспользуемые службы. startup 4 = отключена, 3 = вручную.
+actions:
+  - !writeStatus: {status: 'Настройка служб'}
+
+  # Телеметрия и диагностика
+  - !service: {name: 'DiagTrack', operation: change, startup: 4}
+  - !service: {name: 'dmwappushservice', operation: change, startup: 4, ignoreErrors: true}
+  - !service: {name: 'diagnosticshub.standardcollector.service', operation: change, startup: 4, ignoreErrors: true}
+  - !service: {name: 'WerSvc', operation: change, startup: 4}
+  - !service: {name: 'wercplsupport', operation: change, startup: 4, ignoreErrors: true}
+  - !service: {name: 'PcaSvc', operation: change, startup: 4}
+
+  # Неиспользуемые на домашнем ПК
+  - !service: {name: 'TrkWks', operation: change, startup: 4}
+  - !service: {name: 'MapsBroker', operation: change, startup: 4, ignoreErrors: true}
+  - !service: {name: 'RetailDemo', operation: change, startup: 4, ignoreErrors: true}
+  - !service: {name: 'RemoteRegistry', operation: change, startup: 4, ignoreErrors: true}
+  - !service: {name: 'Fax', operation: change, startup: 4, ignoreErrors: true}
+  - !service: {name: 'WMPNetworkSvc', operation: change, startup: 4, ignoreErrors: true}
+
+  # Опции
+  - !service: {name: 'WSearch', operation: change, startup: 4, option: 'disable-search-index'}
+  - !service: {name: 'Spooler', operation: change, startup: 4, option: 'disable-printing'}
+  - !service: {name: 'PrintNotify', operation: change, startup: 4, ignoreErrors: true, option: 'disable-printing'}
