@@ -43,6 +43,7 @@ actions:
   - !task: {path: 'tasks\scheduled-tasks.yml'}
   - !task: {path: 'tasks\performance.yml'}
   - !task: {path: 'tasks\interface.yml'}
+  - !task: {path: 'tasks\appearance.yml'}
   - !task: {path: 'tasks\context-menu.yml'}
   - !task: {path: 'tasks\updates.yml'}
   - !task: {path: 'tasks\finish.yml'}

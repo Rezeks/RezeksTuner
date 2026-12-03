@@ -30,6 +30,4 @@ actions:
   # Не предлагать залипание клавиш по 5 нажатиям Shift
   - !registryValue: {path: 'HKCU\Control Panel\Accessibility\StickyKeys', value: 'Flags', data: '506', type: REG_SZ}
 
-  # Тёмная тема (опция)
-  - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize', value: 'AppsUseLightTheme', data: '0', type: REG_DWORD, option: 'dark-theme'}
-  - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize', value: 'SystemUsesLightTheme', data: '0', type: REG_DWORD, option: 'dark-theme'}
+  # Тема, обои, акцент, панель задач и курсор: tasks\appearance.yml

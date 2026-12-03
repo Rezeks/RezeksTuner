@@ -1,0 +1,100 @@
+---
+title: Appearance
+description: Тёмная тема, обои, фиолетовый акцент, прозрачная панель задач, курсор OutLier Lightsout v2
+actions:
+  # --- Тема ---
+  - !writeStatus: {status: 'Включение тёмной темы', option: 'theme-dark'}
+  - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize', value: 'AppsUseLightTheme', data: '0', type: REG_DWORD, option: 'theme-dark'}
+  - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize', value: 'SystemUsesLightTheme', data: '0', type: REG_DWORD, option: 'theme-dark'}
+
+  # --- Обои ---
+  # Картинка вертикальная, поэтому режим «По размеру» (6) на чёрном фоне: края сливаются с фоном картинки
+  - !writeStatus: {status: 'Установка обоев', option: 'custom-wallpaper'}
+  - !powerShell:
+    command: |
+      $dst = Join-Path $env:SystemRoot 'Web\Wallpaper\RezeksTuner'
+      New-Item -ItemType Directory -Path $dst -Force | Out-Null
+      Copy-Item -Path 'Wallpaper\wallpaper.jpg' -Destination $dst -Force
+    exeDir: true
+    wait: true
+    option: 'custom-wallpaper'
+  - !registryValue: {path: 'HKCU\Control Panel\Desktop', value: 'Wallpaper', data: 'C:\Windows\Web\Wallpaper\RezeksTuner\wallpaper.jpg', type: REG_SZ, option: 'custom-wallpaper'}
+  - !registryValue: {path: 'HKCU\Control Panel\Desktop', value: 'WallpaperStyle', data: '6', type: REG_SZ, option: 'custom-wallpaper'}
+  - !registryValue: {path: 'HKCU\Control Panel\Desktop', value: 'TileWallpaper', data: '0', type: REG_SZ, option: 'custom-wallpaper'}
+  - !registryValue: {path: 'HKCU\Control Panel\Colors', value: 'Background', data: '0 0 0', type: REG_SZ, option: 'custom-wallpaper'}
+  # Без пересжатия JPEG при установке обоев
+  - !registryValue: {path: 'HKCU\Control Panel\Desktop', value: 'JPEGImportQuality', data: '100', type: REG_DWORD, option: 'custom-wallpaper'}
+  - !powerShell:
+    command: '.\APPEARANCE.ps1 -Wallpaper'
+    exeDir: true
+    wait: true
+    runas: currentUser
+    option: 'custom-wallpaper'
+
+  # --- Фиолетовый акцент ---
+  - !writeStatus: {status: 'Фиолетовый цвет акцента', option: 'purple-accent'}
+  - !powerShell:
+    command: '.\APPEARANCE.ps1 -Accent'
+    exeDir: true
+    wait: true
+    runas: currentUser
+    option: 'purple-accent'
+
+  # --- Прозрачная панель задач ---
+  - !writeStatus: {status: 'Прозрачная панель задач', option: 'transparent-taskbar'}
+  - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize', value: 'EnableTransparency', data: '1', type: REG_DWORD, option: 'transparent-taskbar'}
+  # Панель задач без цвета акцента, иначе фиолетовый перекроет прозрачность
+  - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize', value: 'ColorPrevalence', data: '0', type: REG_DWORD, option: 'transparent-taskbar'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'UseOLEDTaskbarTransparency', data: '1', type: REG_DWORD, option: 'transparent-taskbar'}
+  # TranslucentTB (открытый код, github.com/TranslucentTB/TranslucentTB) делает панель полностью прозрачной.
+  # Пакет MSIX ставится для пользователя, поэтому без повышения прав.
+  - !powerShell:
+    command: |
+      .\SOFTWARE.ps1 -Ids 'CharlesMilette.TranslucentTB'
+    exeDir: true
+    wait: true
+    weight: 30
+    runas: currentUser
+    option: 'transparent-taskbar'
+  - !powerShell:
+    command: '.\APPEARANCE.ps1 -StartTranslucentTB'
+    exeDir: true
+    wait: true
+    runas: currentUser
+    option: 'transparent-taskbar'
+
+  # --- Курсор OutLier Lightsout v2 ---
+  - !writeStatus: {status: 'Установка курсора', option: 'custom-cursor'}
+  - !powerShell:
+    command: |
+      $dst = Join-Path $env:SystemRoot 'Cursors\OutLier Lightsout v2'
+      New-Item -ItemType Directory -Path $dst -Force | Out-Null
+      Copy-Item -Path 'Cursor\*' -Destination $dst -Force
+    exeDir: true
+    wait: true
+    option: 'custom-cursor'
+  - !registryValue: {path: 'HKCU\Control Panel\Cursors', value: 'Arrow', data: '%SystemRoot%\Cursors\OutLier Lightsout v2\ol_pointer.cur', type: REG_EXPAND_SZ, option: 'custom-cursor'}
+  - !registryValue: {path: 'HKCU\Control Panel\Cursors', value: 'Help', data: '%SystemRoot%\Cursors\OutLier Lightsout v2\ol_help.cur', type: REG_EXPAND_SZ, option: 'custom-cursor'}
+  - !registryValue: {path: 'HKCU\Control Panel\Cursors', value: 'AppStarting', data: '%SystemRoot%\Cursors\OutLier Lightsout v2\ol_working.ani', type: REG_EXPAND_SZ, option: 'custom-cursor'}
+  - !registryValue: {path: 'HKCU\Control Panel\Cursors', value: 'Wait', data: '%SystemRoot%\Cursors\OutLier Lightsout v2\ol_busy.ani', type: REG_EXPAND_SZ, option: 'custom-cursor'}
+  - !registryValue: {path: 'HKCU\Control Panel\Cursors', value: 'Crosshair', data: '%SystemRoot%\Cursors\OutLier Lightsout v2\ol_precise2.cur', type: REG_EXPAND_SZ, option: 'custom-cursor'}
+  - !registryValue: {path: 'HKCU\Control Panel\Cursors', value: 'IBeam', data: '%SystemRoot%\Cursors\OutLier Lightsout v2\ol_text.cur', type: REG_EXPAND_SZ, option: 'custom-cursor'}
+  - !registryValue: {path: 'HKCU\Control Panel\Cursors', value: 'NWPen', data: '%SystemRoot%\Cursors\OutLier Lightsout v2\ol_pen.cur', type: REG_EXPAND_SZ, option: 'custom-cursor'}
+  - !registryValue: {path: 'HKCU\Control Panel\Cursors', value: 'No', data: '%SystemRoot%\Cursors\OutLier Lightsout v2\ol_unavailable.cur', type: REG_EXPAND_SZ, option: 'custom-cursor'}
+  - !registryValue: {path: 'HKCU\Control Panel\Cursors', value: 'SizeNS', data: '%SystemRoot%\Cursors\OutLier Lightsout v2\ol_vertical.cur', type: REG_EXPAND_SZ, option: 'custom-cursor'}
+  - !registryValue: {path: 'HKCU\Control Panel\Cursors', value: 'SizeWE', data: '%SystemRoot%\Cursors\OutLier Lightsout v2\ol_horizontal.cur', type: REG_EXPAND_SZ, option: 'custom-cursor'}
+  - !registryValue: {path: 'HKCU\Control Panel\Cursors', value: 'SizeNWSE', data: '%SystemRoot%\Cursors\OutLier Lightsout v2\ol_diag2.cur', type: REG_EXPAND_SZ, option: 'custom-cursor'}
+  - !registryValue: {path: 'HKCU\Control Panel\Cursors', value: 'SizeNESW', data: '%SystemRoot%\Cursors\OutLier Lightsout v2\ol_diag1.cur', type: REG_EXPAND_SZ, option: 'custom-cursor'}
+  - !registryValue: {path: 'HKCU\Control Panel\Cursors', value: 'SizeAll', data: '%SystemRoot%\Cursors\OutLier Lightsout v2\ol_move.cur', type: REG_EXPAND_SZ, option: 'custom-cursor'}
+  - !registryValue: {path: 'HKCU\Control Panel\Cursors', value: 'UpArrow', data: '%SystemRoot%\Cursors\OutLier Lightsout v2\ol_alternate.cur', type: REG_EXPAND_SZ, option: 'custom-cursor'}
+  - !registryValue: {path: 'HKCU\Control Panel\Cursors', value: 'Hand', data: '%SystemRoot%\Cursors\OutLier Lightsout v2\ol_point.cur', type: REG_EXPAND_SZ, option: 'custom-cursor'}
+  - !registryValue: {path: 'HKCU\Control Panel\Cursors', value: 'Pin', data: '%SystemRoot%\Cursors\OutLier Lightsout v2\ol_pin.cur', type: REG_EXPAND_SZ, option: 'custom-cursor'}
+  - !registryValue: {path: 'HKCU\Control Panel\Cursors', value: 'Person', data: '%SystemRoot%\Cursors\OutLier Lightsout v2\ol_person.cur', type: REG_EXPAND_SZ, option: 'custom-cursor'}
+  # Бонус: фиолетовый основной указатель под цвет обоев
+  - !registryValue: {path: 'HKCU\Control Panel\Cursors', value: 'Arrow', data: '%SystemRoot%\Cursors\OutLier Lightsout v2\ol_pointer_grape.cur', type: REG_EXPAND_SZ, option: 'purple-pointer'}
+  - !powerShell:
+    command: '.\APPEARANCE.ps1 -Cursor'
+    exeDir: true
+    wait: true
+    runas: currentUser
+    option: 'custom-cursor'

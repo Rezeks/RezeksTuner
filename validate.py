@@ -79,7 +79,8 @@ def walk(rel, options, depth=0, seen=()):
         if act.data.get("exeDir"):
             target = act.data.get("command") or act.data.get("exe") or ""
             token = target.strip().split()[0].lstrip(".\\").strip("'\"") if target.strip() else ""
-            if token and not (EXE / token).exists():
+            is_script = token.lower().endswith((".ps1", ".cmd", ".bat", ".exe"))
+            if is_script and not (EXE / token).exists():
                 errors.append(f"{where}: файл '{token}' не найден в Executables")
         if act.tag == "task":
             walk(act.data["path"], options, depth + 1, seen + (path,))
